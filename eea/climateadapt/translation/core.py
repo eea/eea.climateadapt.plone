@@ -52,6 +52,7 @@ ETRANSLATION_DISABLE_DAYTIME_DELAY = env(
 ).lower() in ("1", "true", "yes", "on")
 REDIS_HOST = env("REDIS_HOST", "localhost")
 REDIS_PORT = int(env("REDIS_PORT", 6379))
+REDIS_PASSWORD = env("REDIS_PASSWORD", "")
 TRANSLATION_AUTH_TOKEN = env("TRANSLATION_AUTH_TOKEN", "")
 PORTAL_URL = os.environ.get("PORTAL_URL", "")
 
@@ -68,6 +69,15 @@ CONTENT_CONVERTER = f"{CONVERTER_URL}/html2content"
 logger = logging.getLogger("eea.climateadapt")
 
 redisOpts = dict(host=REDIS_HOST, port=REDIS_PORT, db=0)
+
+# An empty REDIS_PASSWORD keeps today's behaviour (no auth). bullmq merges this
+# dict into redis.Redis(**opts), so password= is all that is needed once the
+# server runs with --requirepass. The async worker reads the same variable name
+# (climateadapt-async-translate src/index.ts) - both sides must be rolled out
+# before the server is switched on, or the queue stops working in both
+# directions.
+if REDIS_PASSWORD:
+    redisOpts["password"] = REDIS_PASSWORD
 
 queues = {
     "etranslation": lambda: Queue("etranslation", {"connection": redisOpts}),
