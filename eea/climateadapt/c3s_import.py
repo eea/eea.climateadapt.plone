@@ -11,16 +11,13 @@ from zope.annotation.interfaces import IAnnotations
 
 
 import datetime
-import json
 import logging
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import OrderedDict
 
 
 from eea.climateadapt.behaviors.aceitem import IAceItem
 from eea.climateadapt.config import ECDE_PATH
+from eea.climateadapt.fetch import fetch_json
 from eea.climateadapt.restapi.slate import iterate_children
 
 # from plone.api.content import get_state
@@ -47,9 +44,10 @@ SOURCE_URL = (
 
 
 def get_source_data():
-    response = urllib.request.urlopen(SOURCE_URL)
-    source_content = response.read()
-    return json.loads(source_content, object_pairs_hook=OrderedDict)
+    source = fetch_json(SOURCE_URL, cache_ttl=0, object_pairs_hook=OrderedDict)
+    if source is None:
+        raise RuntimeError(f"c3s source fetch failed: {SOURCE_URL}")
+    return source
 
 
 def update_object(obj, indicator):

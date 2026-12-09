@@ -4,15 +4,13 @@ import logging
 import re
 import sys
 import ssl
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import OrderedDict
 from datetime import datetime
 from plone.api import portal
 from Products.Five.browser import BrowserView
 
 from eea.climateadapt import MessageFactory as _
+from eea.climateadapt.fetch import fetch_json
 from eea.climateadapt.vocabulary import ace_countries
 
 
@@ -34,12 +32,14 @@ def setup_discodata(annotations, is_energy_comunity=False):
     call_discodata_url = (
         DISCODATA_ENERGY_COMUNITY_URL if is_energy_comunity else DISCODATA_URL
     )
+    # TLS verification is off here - kept exactly as it was, but it is a finding
+    # in its own right and should be dropped once discodata serves a normal
+    # certificate chain.
     ctx = ssl._create_unverified_context()
-    response = urllib.request.urlopen(
-        call_discodata_url,
-        context=ctx,
-    )
-    data = json.loads(response.read())
+    data = fetch_json(call_discodata_url, cache_ttl=0, context=ctx)
+    if data is None:
+        # Never overwrite good annotations with a failed reload.
+        raise RuntimeError(f"discodata reload failed: {call_discodata_url}")
     annotations_discodata_key = "discodata_country_2025"
     if is_energy_comunity:
         annotations_discodata_key += "_energy_comunity"
