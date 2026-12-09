@@ -13,11 +13,7 @@ This commands accepts various parameter. Look at __main__ to see what it does.
 """
 
 import datetime
-import json
 import logging
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import OrderedDict
 
 import transaction
@@ -28,6 +24,7 @@ from zope.annotation.interfaces import IAnnotations
 
 from eea.climateadapt.scripts import get_plone_site
 from eea.climateadapt.config import ECDE_PATH
+from eea.climateadapt.fetch import fetch_json
 
 logger = logging.getLogger("eea.climateadapt")
 logging.basicConfig()
@@ -44,9 +41,10 @@ SOURCE_URL = (
 
 
 def get_source_data():
-    response = urllib.request.urlopen(SOURCE_URL)
-    source_content = response.read()
-    return json.loads(source_content, object_pairs_hook=OrderedDict)
+    source = fetch_json(SOURCE_URL, cache_ttl=0, object_pairs_hook=OrderedDict)
+    if source is None:
+        raise RuntimeError(f"c3s source fetch failed: {SOURCE_URL}")
+    return source
 
 
 def update_object(obj, indicator):

@@ -195,7 +195,9 @@ def get_blocks_as_html(obj):
     data = {"blocks_layout": obj.blocks_layout, "blocks": obj.blocks}
     headers = {"Content-type": "application/json", "Accept": "application/json"}
 
-    req = requests.post(BLOCKS_CONVERTER, data=json.dumps(data), headers=headers)
+    req = requests.post(
+        BLOCKS_CONVERTER, data=json.dumps(data), headers=headers, timeout=60
+    )
     if req.status_code != 200:
         logger.debug(req.text)
         raise ValueError
@@ -471,7 +473,9 @@ def get_content_from_html(html, language=None):
     data = {"html": html, "language": language}
     headers = {"Content-type": "application/json", "Accept": "application/json"}
 
-    req = requests.post(CONTENT_CONVERTER, data=json.dumps(data), headers=headers)
+    req = requests.post(
+        CONTENT_CONVERTER, data=json.dumps(data), headers=headers, timeout=60
+    )
     if req.status_code != 200:
         logger.debug(req.text)
         raise ValueError
