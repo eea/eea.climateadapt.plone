@@ -1,7 +1,5 @@
 import logging
 
-import json
-import urllib.request
 from urllib.parse import quote, urlsplit
 from Acquisition import aq_parent
 from collections import defaultdict
@@ -12,6 +10,7 @@ from zope.interface import Interface, implementer
 from eea.climateadapt.behaviors.mission_signatory_profile import (
     IMissionSignatoryProfile,
 )
+from eea.climateadapt.fetch import fetch_json
 # from pkg_resources import resource_filename
 # import csv
 
@@ -101,12 +100,19 @@ SIGN_PROFILE_HEADER_IMAGE_PATH = "/cca/en/eu-adaptation/adaptation-context/eu-mi
 
 
 def fetch_discodata_json(url):
-    try:
-        with urllib.request.urlopen(url) as response:
-            return json.loads(response.read().decode()).get("results", [])
-    except Exception as e:
-        logger.error(f"[DISCODATA] Failed to fetch or parse JSON from {url}: {e}")
+    """One discodata report, cached.
+
+    This runs 17 times per @missionsignatoryprofile request, and the reports are
+    template text that changes a few times a year, so the cache in
+    eea.climateadapt.fetch is what keeps the page off the critical path. The
+    timeout matters just as much: an unbounded urlopen here was parking waitress
+    worker threads and taking pods down through the /ok probe.
+    """
+
+    data = fetch_json(url)
+    if data is None:
         return []
+    return data.get("results", [])
 
 
 def filter_by_profile_id(data, profile_id):
