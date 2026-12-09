@@ -52,7 +52,9 @@ class DRMKCImporter:
         self.headers = {"Content-type": "application/json"}
 
     def get_response(self):
-        response = requests.post(self.url, data=self.payload, headers=self.headers)
+        response = requests.post(
+            self.url, data=self.payload, headers=self.headers, timeout=30
+        )
         return response.json()
 
     def create_obj(self, f, shortname, import_id):

@@ -3,9 +3,6 @@ import json
 import logging
 import re
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import OrderedDict
 from datetime import datetime
 from html.entities import name2codepoint
@@ -19,6 +16,7 @@ from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 
 from eea.climateadapt import MessageFactory as _
+from eea.climateadapt.fetch import fetch_json
 from eea.climateadapt.translation.utils import TranslationUtilsMixin, translate_text
 from eea.climateadapt.vocabulary import ace_countries
 
@@ -54,8 +52,10 @@ def setup_discodata(annotations, is_energy_comunity=False):
     call_discodata_url = (
         DISCODATA_ENERGY_COMUNITY_URL if is_energy_comunity else DISCODATA_URL
     )
-    response = urllib.request.urlopen(call_discodata_url)
-    data = json.loads(response.read())
+    data = fetch_json(call_discodata_url, cache_ttl=0)
+    if data is None:
+        # Never overwrite good annotations with a failed reload.
+        raise RuntimeError(f"discodata reload failed: {call_discodata_url}")
     annotations_discodata_key = "discodata_country_2025"
     if is_energy_comunity:
         annotations_discodata_key += "_energy_comunity"
