@@ -1195,7 +1195,7 @@ class VibrioProxy(BrowserView):
         response.setHeader("Content-type", "application/xml")
 
         url = self.url_vibrio + "?" + self.request["QUERY_STRING"]
-        resp = requests.get(url)
+        resp = requests.get(url, timeout=10)
         return resp.content
 
 

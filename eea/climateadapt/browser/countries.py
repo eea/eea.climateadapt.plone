@@ -3,9 +3,6 @@ import json
 import logging
 import re
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import OrderedDict
 from datetime import datetime
 from html.entities import name2codepoint
@@ -19,6 +16,7 @@ from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 
 from eea.climateadapt import MessageFactory as _
+from eea.climateadapt.fetch import fetch_json
 from eea.climateadapt.translation.utils import TranslationUtilsMixin, translate_text
 from eea.climateadapt.vocabulary import ace_countries
 
@@ -48,8 +46,10 @@ def get_country_code(country_name):
 
 
 def setup_discodata(annotations):
-    response = urllib.request.urlopen(DISCODATA_URL)
-    data = json.loads(response.read())
+    data = fetch_json(DISCODATA_URL, cache_ttl=0)
+    if data is None:
+        # Never overwrite good annotations with a failed reload.
+        raise RuntimeError(f"discodata reload failed: {DISCODATA_URL}")
     annotations["discodata"] = {"timestamp": datetime.now(), "data": data}
     annotations._p_changed = True
     logger.info("RELOAD URL %s", DISCODATA_URL)
