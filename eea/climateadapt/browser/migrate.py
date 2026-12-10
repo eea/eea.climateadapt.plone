@@ -1171,18 +1171,110 @@ class MigrateAdaptationOption(BrowserView):
 class MigrateMoldovaUkraineGeoCoverage(BrowserView):
     """Migrate Moldova and Ukraine geographical coverage."""
 
-    macro_region = "TRANS_MACRO_DANUBE"
-    countries = ("MD", "UA")
+    macro_regions = ("TRANS_MACRO_DANUBE", "TRANS_MACRO_BLACKSEA_BASIN")
+    excluded_portal_types = (
+        "File",
+        "Image",
+        "RichImage",
+        "eea.climateadapt.indicator",
+        "eea.climateadapt.c3sindicator",
+    )
+    country_text_fields = (
+        "title",
+        "description",
+        "long_description",
+        "lead",
+        "partners",
+        "keywords",
+        "special_tags",
+    )
+    country_text_methods = ("Title", "Description")
+    country_patterns = (
+        ("UA", re.compile(r"\b(?:Ukraine|Ukrainian|Ukraina)\b", re.I)),
+        (
+            "MD",
+            re.compile(r"\b(?:Republic\s+of\s+Moldova|Moldova|Moldovan)\b", re.I),
+        ),
+    )
 
     def should_change(self):
         value = self.request.form.get("change", "")
         return value.lower() in ("1", "true", "yes", "on")
 
+    def value_to_text(self, value):
+        if not value:
+            return ""
+
+        if isinstance(value, bytes):
+            return value.decode("utf-8", "ignore")
+
+        if isinstance(value, (list, tuple, set)):
+            return " ".join(self.value_to_text(item) for item in value)
+
+        text_parts = []
+        for attr in ("raw", "output", "data"):
+            attr_value = getattr(value, attr, None)
+            if attr_value:
+                text_parts.append(self.value_to_text(attr_value))
+
+        if text_parts:
+            return " ".join(text_parts)
+
+        return str(value)
+
+    def get_country_text(self, obj):
+        parts = []
+
+        for field_name in self.country_text_fields:
+            parts.append(self.value_to_text(getattr(obj, field_name, "")))
+
+        for method_name in self.country_text_methods:
+            method = getattr(obj, method_name, None)
+            if method:
+                parts.append(self.value_to_text(method()))
+
+        return " ".join(part for part in parts if part)
+
+    def get_country_codes_from_text(self, obj):
+        text = self.get_country_text(obj)
+        country_codes = []
+
+        for country_code, pattern in self.country_patterns:
+            if pattern.search(text):
+                country_codes.append(country_code)
+
+        return country_codes
+
     def get_brains(self):
         catalog = api.portal.get_tool("portal_catalog")
-        return catalog.unrestrictedSearchResults(macro_regions=self.macro_region)
+        brains = catalog.unrestrictedSearchResults(
+            path="/cca/en",
+        )
+        entries = []
 
-    def update_geochars(self, obj):
+        for brain in brains:
+            if brain.portal_type in self.excluded_portal_types:
+                continue
+
+            obj = brain.getObject()
+            country_codes = self.get_country_codes_from_text(obj)
+
+            if not country_codes:
+                continue
+
+            entries.append(
+                {
+                    "brain": brain,
+                    "country_codes": country_codes,
+                }
+            )
+
+        return entries
+
+    def update_geochars(self, obj, country_codes):
+        if not country_codes:
+            return None, "No Moldova or Ukraine keyword"
+
         raw_geochars = getattr(obj, "geochars", None)
         if not raw_geochars:
             return None, "Missing geochars"
@@ -1193,18 +1285,14 @@ class MigrateMoldovaUkraineGeoCoverage(BrowserView):
             return None, "Invalid geochars: {}".format(error)
 
         geo_elements = geochars.get("geoElements", {})
-        macrotrans = geo_elements.get("macrotrans") or []
-
-        if self.macro_region not in macrotrans:
-            return None, "Danube Region not found in geochars"
 
         current_countries = geo_elements.get("countries") or []
         missing_countries = [
-            country for country in self.countries if country not in current_countries
+            country for country in country_codes if country not in current_countries
         ]
 
         if not missing_countries:
-            return None, "Already has Moldova and Ukraine"
+            return None, "Already has matched countries"
 
         geo_elements["countries"] = current_countries + missing_countries
         geochars["geoElements"] = geo_elements
@@ -1221,17 +1309,20 @@ class MigrateMoldovaUkraineGeoCoverage(BrowserView):
         total = len(brains)
 
         logger.info(
-            "MigrateMoldovaUkraineGeoCoverage found %s Danube Region items. change=%s",
+            "MigrateMoldovaUkraineGeoCoverage found %s candidate macro region "
+            "items. change=%s",
             total,
             change,
         )
 
-        for idx, brain in enumerate(brains, start=1):
+        for idx, entry in enumerate(brains, start=1):
+            brain = entry["brain"]
             obj = brain.getObject()
-            updated_geochars, error = self.update_geochars(obj)
+            country_codes = entry["country_codes"]
+            updated_geochars, error = self.update_geochars(obj, country_codes)
 
             if not updated_geochars:
-                if error and "Danube Region not found" not in error:
+                if error and "Candidate macro region not found" not in error:
                     logger.info("Skipped %s: %s", brain.getURL(), error)
                 continue
 
@@ -1262,7 +1353,8 @@ class MigrateMoldovaUkraineGeoCoverage(BrowserView):
             transaction.commit()
 
         logger.info(
-            "MigrateMoldovaUkraineGeoCoverage %s %s out of %s Danube Region items",
+            "MigrateMoldovaUkraineGeoCoverage %s %s out of %s candidate "
+            "macro region items",
             "changed" if change else "would change",
             changed if change else len(response),
             total,

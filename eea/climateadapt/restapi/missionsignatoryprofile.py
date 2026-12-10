@@ -20,74 +20,79 @@ DISCODATA_VERSION = "v2r1"
 DISCODATA_PATH = "MissionOnAdaptation_SignatoryReporting"
 
 
-def getDiscodataUrlsByVersion(version=DISCODATA_VERSION, language="en"):
+def getDiscodataUrlsByVersion(
+    version=DISCODATA_VERSION, language="en", profile_id=None
+):
+    profile_id = (
+        quote(str(profile_id), safe="") if profile_id is not None else "__PROFILE_ID__"
+    )
     return {
-        key: url.replace("__DISCODATA_VERSION__", version).replace(
-            "__LANGUAGE__", quote(language, safe="")
-        )
+        key: url.replace("__DISCODATA_VERSION__", version)
+        .replace("__LANGUAGE__", quote(language, safe=""))
+        .replace("__PROFILE_ID__", profile_id)
         for key, url in DISCODATA_URLS_TEMPLATES.items()
     }
 
 
 DISCODATA_URLS_TEMPLATES = {
-    "governance": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    "governance": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Governance_Template_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "assessment_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Governance_Template_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "assessment_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "assessment_factors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "assessment_factors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Factors_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "assessment_risks": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Factors_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "assessment_risks": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Climate_Risk_Assessments_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "assessment_hazards_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Climate_Risk_Assessments_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "assessment_hazards_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Hazards_Sectors_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "action_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Assessment_Template_Hazards_Sectors_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "action_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "action_actions": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "action_actions": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Actions_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "action_hazards": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Actions_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "action_hazards": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Climate_Hazards_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "action_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Climate_Hazards_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "action_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Sectors_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "action_benefits": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Sectors_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "action_benefits": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Co_Benefits_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "planning_titles": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Action_Template_Co_Benefits_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "planning_titles": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "planning_goals": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "planning_goals": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Goals_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "planning_goals_hazard": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Goals_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "planning_goals_hazard": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Goals_Climate_Hazards_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "planning_climate_action": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Adaptation_Goals_Climate_Hazards_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "planning_climate_action": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Climate_Action_Plan_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "planning_climate_action_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Climate_Action_Plan_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "planning_climate_action_sectors": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Climate_Action_Plan_Sectors_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "tabs_labels": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Planning_Template_Climate_Action_Plan_Sectors_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "tabs_labels": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Tabs_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "footer_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Tabs_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "footer_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Footer_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
-    "general_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20*%20FROM%20%5B"
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_Footer_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
+    "general_text": "https://discodata.eea.europa.eu/sql?query=SELECT%20TOP%2010000%20%2A%2C%20CASE%20WHEN%20Language%20%3D%20%27en%27%20THEN%201%20ELSE%200%20END%20AS%20language_priority%20FROM%20%5B"
     + DISCODATA_PATH
-    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_General_Text%5D%20WHERE%20Language%3D%27__LANGUAGE__%27&p=1&nrOfHits=10000",
+    + "%5D.%5B__DISCODATA_VERSION__%5D.%5Bv_General_Text%5D%20WHERE%20Language%20IN%20%28%27__LANGUAGE__%27%2C%27en%27%20%29%20AND%20ID%3D__PROFILE_ID__%20ORDER%20BY%20language_priority%20ASC&p=1&nrOfHits=10000",
 }
 
 
-DISCODATA_URLS = getDiscodataUrlsByVersion()
+# DISCODATA_URLS = getDiscodataUrlsByVersion()
 
 # DISCODATA_BETA_URLS = {
 #     key: url.replace(DISCODATA_VERSION, "v2").replace(
@@ -116,12 +121,24 @@ def fetch_discodata_json(url):
 
 
 def filter_by_profile_id(data, profile_id):
-    return [row for row in data if str(row.get("Id")) == str(profile_id)]
+    if not data:
+        return []
+
+    language = data[0].get("Language")
+    return [
+        row
+        for row in data
+        if str(row.get("Id")) == str(profile_id)
+        and row.get("Language") == language
+    ]
 
 
 def build_map(data, id_keys, value_key):
     result = defaultdict(list)
+    language = data[0].get("Language") if data else None
     for row in data:
+        if row.get("Language") != language:
+            continue
         key = tuple(row.get(k) for k in id_keys)
         result[key].append(row.get(value_key))
     return dict(result)
@@ -129,7 +146,10 @@ def build_map(data, id_keys, value_key):
 
 def build_map_objects(data, id_keys, fields):
     result = defaultdict(list)
+    language = data[0].get("Language") if data else None
     for row in data:
+        if row.get("Language") != language:
+            continue
         key = tuple(row.get(k) for k in id_keys)
         value = {field: row.get(field) for field in fields}
         result[key].append(value)
@@ -278,6 +298,8 @@ def get_action_data(profile_id, data):
 
 
 def get_governance_data(profile_id, data):
+    logger.info("get_governance_data DISCODATA")
+    logger.info(data["governance"])
     data = fetch_discodata_json(data["governance"])
     return {"governance": filter_by_profile_id(data, profile_id)}
 
@@ -294,7 +316,11 @@ def get_tab_labels_data(_, data):
             first_row = rows[0]
 
             # Preserve order as defined by SQL column order
-            tab_labels = [{"key": key, "value": first_row[key]} for key in first_row]
+            tab_labels = [
+                {"key": key, "value": first_row[key]}
+                for key in first_row
+                if key != "language_priority"
+            ]
 
             return {"tab_labels": tab_labels}
         return {}
@@ -310,16 +336,11 @@ def get_footer_text_data(_, data):
 
 def get_data_for_mission_signatory(
     profile_id,
-    language="en",
-    data=DISCODATA_URLS,
-    version=DISCODATA_VERSION,
+    data=None,
 ):
     """Fetches data from DISCODATA."""
-    if language != "en":
-        temp = get_governance_data(profile_id, data)
-        if not temp.get("governance", []):
-            logger.info("get_data_for_mission_signatory reload english")
-            data = getDiscodataUrlsByVersion(version, "en")
+    if data is None:
+        data = getDiscodataUrlsByVersion(profile_id=profile_id)
 
     data_sections = [
         get_governance_data,
@@ -364,7 +385,7 @@ class MissionSignatoryProfile(object):
         language = path_segments[0] if path_segments else "en"
         profile_id = path_segments[-1] if path_segments else ""
         data = get_data_for_mission_signatory(
-            profile_id, language, getDiscodataUrlsByVersion(version, language), version
+            profile_id, getDiscodataUrlsByVersion(version, language, profile_id)
         )
         # data = get_data_for_mission_signatory(profile_id, DISCODATA_BETA_URLS)
 
