@@ -26,18 +26,6 @@ from eea.volto.policy.interfaces import IEeaVoltoPolicyLayer
 
 logger = logging.getLogger("eea.climateadapt")
 
-# from eea.climateadapt.interfaces import IEEAClimateAdaptInstalled
-
-# if '/mission' not in self.context.absolute_url(relative=True):
-
-
-def is_outside_mission(context):
-    bits = context.getPhysicalPath()
-    if len(bits) > 3 and bits[3] == "mission":
-        return False
-
-    return True
-
 
 class ICCARestapiLayer(IPloneVoltoCoreLayer, IEeaVoltoPolicyLayer):
     """Marker interface that defines a browser layer."""
@@ -111,12 +99,7 @@ class CustomCatalogNavigationTabs(BaseCatalogNavigationTabs):
 
     def _getNavQuery(self):
         query = super(CustomCatalogNavigationTabs, self)._getNavQuery()
-
-        if not is_outside_mission(self.context):
-            return query
-
         query["show_in_top_level"] = True
-
         return query
 
 
@@ -129,12 +112,7 @@ def fix_url(url):
 class Navigation(BaseNavigation):
     def __call__(self, expand=False):
         if self.request.form.get("expand.navigation.depth", False):
-            # self.depth = int(self.request.form["expand.navigation.depth"])
-
-            if is_outside_mission(self.context):
-                self.depth = 8
-            else:
-                self.depth = int(self.request.form["expand.navigation.depth"])
+            self.depth = 8
         else:
             self.depth = 1
 
