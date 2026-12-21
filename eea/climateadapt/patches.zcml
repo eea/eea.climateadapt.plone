@@ -32,13 +32,6 @@
   <!-- /> -->
 
   <!-- <monkey:patch -->
-  <!--   description="Refs #159767 - Fix plone.app.search to include language filter" -->
-  <!--   class="plone.app.search.browser.Search" -->
-  <!--   original="results" -->
-  <!--   preserveOriginal="false" -->
-  <!--   replacement="eea.climateadapt.patch.results" /> -->
-
-  <!-- <monkey:patch -->
   <!--   description="Refs #162035 - Make internal ZCatalog compatible with Plone 6" -->
   <!--   class="plone.restapi.serializer.summary.DefaultJSONSummarySerializer" -->
   <!--   original="metadata_fields" -->
@@ -59,13 +52,6 @@
   <!--   original="getTerm" -->
   <!--   preserveOriginal="false" -->
   <!--   replacement="eea.climateadapt.patch.getTerm" /> -->
-
-  <!-- <monkey:patch -->
-  <!--   description="Refs #252993 - Patch _get_events to exclude events from Mission subsite." -->
-  <!--   class="plone.app.event.browser.event_listing.EventListing" -->
-  <!--   original="_get_events" -->
-  <!--   preserveOriginal="false" -->
-  <!--   replacement="eea.climateadapt.patch._get_events" /> -->
 
   <!-- <monkey:patch -->
   <!--   description="Patch _modified_since in scales AnnotationStorage to avoid invalidation of
