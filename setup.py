@@ -45,7 +45,7 @@ setup(
         "tokenlib",
         "langdetect",
         "chardet",
-        "zeep==3.4.0",
+        "zeep==5.0.0",
         "XlsxWriter==1.2.7",
         "collective.geolocationbehavior",
         "collective.exportimport",
