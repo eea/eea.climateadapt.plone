@@ -31,7 +31,6 @@ from eea.climateadapt.behaviors import (
 )
 from eea.climateadapt.behaviors.mission_funding_cca import IMissionFundingCCA
 from eea.climateadapt.behaviors.mission_tool import IMissionTool
-from eea.climateadapt.behaviors.missionstory import IMissionStory
 from eea.climateadapt.browser.adaptationoption import find_related_casestudies
 from eea.climateadapt.interfaces import IClimateAdaptContent
 from eea.climateadapt.restapi.navigation import ICCARestapiLayer
@@ -412,45 +411,6 @@ class MissionToolSerializer(SerializeFolderToJson):  # SerializeToJson
             result,
             metadata_ids={"readiness_for_use"},
         )
-        return result
-
-
-@adapter(IMissionStory, Interface)
-class MissionStorySerializer(SerializeFolderToJson):
-    def __call__(self, version=None, include_items=True):
-        result = super().__call__(version=version, include_items=include_items)
-
-        obj = self.context
-        blocks_copy = deepcopy(obj.blocks)
-        blocks_layout = obj.blocks_layout.get("items", [])
-
-        columnblock = next(
-            (
-                blocks_copy.get(uid)
-                for uid in blocks_layout
-                if (blocks_copy.get(uid) or {}).get("@type") == "columnsBlock"
-            ),
-            None,
-        )
-        if not columnblock:
-            return result
-
-        firstcol_id = columnblock["data"]["blocks_layout"]["items"][0]
-        firstcol = columnblock["data"]["blocks"][firstcol_id]
-
-        result["main_content"] = serialize_blocks(
-            firstcol["blocks"],
-            firstcol["blocks_layout"]["items"],
-            result,
-            metadata_ids={
-                "contact",
-                "synopsis",
-                "about_the_region",
-                "key_learnings",
-                "further_information",
-            },
-        )
-
         return result
 
 

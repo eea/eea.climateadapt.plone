@@ -21,8 +21,6 @@
   <!-- <adapter factory=".aceproject.KeywordsFieldWidget" /> -->
   <!-- <adapter factory=".aceproject.SpecialTagsFieldWidget" /> -->
 
-  <!-- <adapter factory=".missionstory.KeywordsFieldWidget" /> -->
-
   <include package="plone.behavior" file="meta.zcml" />
 
   <plone:behavior
@@ -51,12 +49,6 @@
     title="CCA Event details"
     description="Settings for CCA Events"
     provides=".ccaevent.ICcaEvent"
-  />
-
-  <plone:behavior
-    title="Mission story details"
-    description="Settings for Mission stories"
-    provides=".missionstory.IMissionStory"
   />
 
   <plone:behavior

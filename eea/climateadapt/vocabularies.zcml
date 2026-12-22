@@ -163,10 +163,6 @@
     component=".vocabulary.funding_programme"
   />
   <utility
-    name="eea.climateadapt.key_community_systems"
-    component=".vocabulary.key_community_systems"
-  />
-  <utility
     name="eea.climateadapt.climate_threats"
     component=".vocabulary.climate_threats"
   />
