@@ -54,7 +54,6 @@ def get_local_roles_report(portal, include_owner=False):
     start_paths = [
         "",  # portal root
         "en",
-        "en/mission",
         "en/observatory",
     ]
 

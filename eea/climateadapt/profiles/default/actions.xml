@@ -8,8 +8,7 @@
       <property name="description"></property>
       <property
         name="url_expr">python: "observatory" in object.getPhysicalPath() and
-        "/en/observatory/sitemap" or "mission" in object.getPhysicalPath() and "/en/mission/sitemap"
-        or "/en/sitemap"</property>
+        "/en/observatory/sitemap" or "/en/sitemap"</property>
       <property name="link_target"></property>
       <property name="icon_expr"></property>
       <property name="available_expr"></property>
@@ -21,8 +20,7 @@
       <property name="description"></property>
       <property
         name="url_expr">python: "observatory" in object.getPhysicalPath() and
-        "/en/observatory/login" or "mission" in object.getPhysicalPath() and "/en/mission/login" or
-        "/login"</property>
+        "/en/observatory/login" or "/login"</property>
       <property name="link_target"></property>
       <property name="icon_expr"></property>
       <property name="available_expr"></property>
@@ -32,9 +30,7 @@
     <object name="Privacy" meta_type="CMF Action">
       <property name="title">Privacy</property>
       <property name="description"></property>
-      <property
-        name="url_expr">python: "mission" in object.getPhysicalPath() and
-        "/en/mission/the-mission/privacy" or "/en/privacy-and-legal-notice"</property>
+      <property name="url_expr">string:/en/privacy-and-legal-notice</property>
       <property name="link_target"></property>
       <property name="icon_expr"></property>
       <property name="available_expr"></property>
@@ -62,8 +58,7 @@
       <property name="description" i18n:translate=""></property>
       <property
         name="url_expr">python: "observatory" in object.getPhysicalPath() and
-        "/en/observatory/About/about-the-observatory" or "mission" in object.getPhysicalPath() and
-        "/en/mission/the-mission/about-the-mission" or "/en/about"</property>
+        "/en/observatory/About/about-the-observatory" or "/en/about"</property>
       <property name="link_target"></property>
       <property name="icon_expr"></property>
       <property name="available_expr"></property>
@@ -74,8 +69,7 @@
       <property name="title" i18n:translate="">Contact</property>
       <property name="description" i18n:translate=""></property>
       <property
-        name="url_expr">python:"mission" in object.getPhysicalPath() and
-        "mailto:mission-on-adaptation@eea.europa.eu" or "mailto:climate.adapt@eea.europa.eu"</property>
+        name="url_expr">string:mailto:climate.adapt@eea.europa.eu</property>
       <property name="link_target"></property>
       <property name="icon_expr"></property>
       <property name="available_expr"></property>

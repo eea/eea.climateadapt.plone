@@ -8,7 +8,7 @@ Climate-ADAPT is a multilingual site. However, only the canonical English (`/en`
 
 ## Features
 
-- **Iterative Reporting**: Automatically traverses the portal root and key subsites (`/en`, `/en/mission`, `/en/observatory`) using a stack-based approach for maximum robustness.
+- **Iterative Reporting**: Automatically traverses the portal root and key subsites (`/en`, `/en/observatory`) using a stack-based approach for maximum robustness.
 - **Noise Reduction**: 
     - Filters out "uninteresting" users (e.g., developers like `tibi`, `tiberich`, and system admins).
     - By default, hides entries that only have the `Owner` role assigned (unless inheritance is blocked at that level).
@@ -73,9 +73,6 @@ The script prints the path being inspected, followed by a list of principals and
 
 Example output:
 ```text
-Local roles for: /cca/en/mission
-  [Inheritance BLOCKED]
-  AuthenticatedUsers: Reader
-  extranet-cca-mission: Contributor, Reviewer, Editor, Reader
-  yilmabek: Manager
+Local roles for: /cca/en/observatory
+  extranet-cca-observatory: Contributor, Reviewer, Editor, Reader
 ```

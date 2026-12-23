@@ -44,10 +44,6 @@ Section-specific groups
 +-----------------------------------------+-------------------------------------------+
 | Group                                   | Section                                   |
 +=========================================+===========================================+
-| ``extranet-cca-mission``                | EU Mission on Adaptation (core team)      |
-+-----------------------------------------+-------------------------------------------+
-| ``extranet-cca-missionext``             | EU Mission (external contributors)        |
-+-----------------------------------------+-------------------------------------------+
 | ``extranet-cca-newsevents``             | News & events editors                     |
 +-----------------------------------------+-------------------------------------------+
 | ``extranet-cca-observatory``            | Climate Adaptation Observatory editors    |
@@ -100,26 +96,6 @@ English root (``/cca/en``)
 +-------------------------------+---------------------------------------+
 | ``moskysas``                  | Contributor, Reviewer, Editor, Reader |
 +-------------------------------+---------------------------------------+
-
-EU Mission (``/cca/en/mission``) - inheritance blocked
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-+-------------------------------+---------------------------------------+
-| Principal                     | Roles                                 |
-+===============================+=======================================+
-| ``yilmabek``                  | Manager                               |
-+-------------------------------+---------------------------------------+
-| ``extranet-cca-mission``      | Contributor, Reviewer, Editor, Reader |
-+-------------------------------+---------------------------------------+
-| ``extranet-cca-missionext``   | Reader                                |
-+-------------------------------+---------------------------------------+
-| ``AuthenticatedUsers``        | Reader                                |
-+-------------------------------+---------------------------------------+
-
-Sub-sections under ``/mission`` grant edit access to ``-missionext`` for:
-``external-content``, ``sandbox``, ``community-of-practice``, ``events``,
-``funding``. News sub-sections grant full edit to both ``-mission`` and
-``-missionext``.
 
 Observatory (``/cca/en/observatory``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -194,7 +170,6 @@ Open Access Patterns
 
 Some locations grant roles to ``AuthenticatedUsers``:
 
-- ``/cca/en/mission`` and sub-sections -> Reader (public-facing mission content)
 - ``/cca/en/metadata/*`` -> Contributor, Reader (allows any logged-in user to submit content)
 - ``/cca/en/more-events`` -> Contributor
 - ``/cca/en/news-archive/news`` -> Contributor

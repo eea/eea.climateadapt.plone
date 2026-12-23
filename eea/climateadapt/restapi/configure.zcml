@@ -29,9 +29,7 @@
   <!-- <adapter factory=".serializer.OrganisationSerializer" /> -->
   <adapter factory=".serializer.RichttextFieldSerializer" />
 
-  <adapter factory=".serializer.MissionToolSerializer" />
   <adapter factory=".serializer.MissionFundingSerializer" />
-  <adapter factory=".serializer.MissionStorySerializer" />
   <adapter
     factory=".serializer.LinkRedirectSerializer"
     provides="plone.restapi.interfaces.ISerializeToJson"
