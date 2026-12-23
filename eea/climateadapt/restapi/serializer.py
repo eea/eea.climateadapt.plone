@@ -30,7 +30,6 @@ from eea.climateadapt.behaviors import (
     IExtendedTool,
 )
 from eea.climateadapt.behaviors.mission_funding_cca import IMissionFundingCCA
-from eea.climateadapt.behaviors.mission_tool import IMissionTool
 from eea.climateadapt.browser.adaptationoption import find_related_casestudies
 from eea.climateadapt.interfaces import IClimateAdaptContent
 from eea.climateadapt.restapi.navigation import ICCARestapiLayer
@@ -360,57 +359,6 @@ class MissionFundingSerializer(SerializeFolderToJson):  # SerializeToJson
         if "regions" in result:
             result["funding_region"] = richtext_to_plain_text(result["regions"])
 
-        return result
-
-
-@adapter(IMissionTool, Interface)
-class MissionToolSerializer(SerializeFolderToJson):  # SerializeToJson
-    def __call__(self, version=None, include_items=True):
-        result = super(MissionToolSerializer, self).__call__(
-            version=version, include_items=include_items
-        )
-
-        obj = self.context
-
-        blocks_copy = deepcopy(obj.blocks)
-        blocks_layout = obj.blocks_layout["items"]
-
-        columnblock = None
-        for uid in blocks_layout:
-            block = blocks_copy.get(uid)
-            if block and block.get("@type") == "columnsBlock":
-                columnblock = block
-                break
-
-        if not columnblock:
-            return result
-
-        # Left column
-        firstcol_id = columnblock["data"]["blocks_layout"]["items"][0]
-        firstcol = columnblock["data"]["blocks"][firstcol_id]
-
-        description = ""
-        for i, block_id in enumerate(firstcol["blocks_layout"]["items"]):
-            nextuid = None
-            if i < len(firstcol["blocks_layout"]["items"]) - 1:
-                nextuid = firstcol["blocks_layout"]["items"][i + 1]
-
-            block = firstcol["blocks"][block_id]
-            text = block.get("plaintext", "")
-
-            if "Objective(s)" in text and nextuid:
-                description = firstcol["blocks"][nextuid].get("plaintext", "")
-
-        if not result.get("description"):
-            result["description"] = description
-
-        # Left column content
-        result["main_content"] = serialize_blocks(
-            firstcol["blocks"],
-            firstcol["blocks_layout"]["items"],
-            result,
-            metadata_ids={"readiness_for_use"},
-        )
         return result
 
 
